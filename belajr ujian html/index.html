@@ -1,0 +1,77 @@
+<!doctype html>
+<head>
+    <link rel="shortcut icon" href="img/logo cafe.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<img src="img/logo_cafe-removebg-preview.png" alt="logo" height="150px" width="150"/>
+<h1>Rumah Kopi</h1>
+<nav>
+<a href="#home">Beranda</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Kontak</a>
+</nav>
+</header>
+
+
+<section class="hero" id="home">
+<div class="hero-text">
+<h2>Selamat datang di Rumah Kopi</h2>
+<p>Temukan rasa kopi terbaik dalam suasana malam yang hangat dan elegan. Nikmati pengalaman minum kopi yang berbeda di tempat kami.</p>
+<button class="btn" onclick="scrollToMenu()">Pesan Sekarang</button>
+</div>
+<div class="hero-img">
+<img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900" alt="Interior Coffee Shop Night">
+</div>
+</section>
+
+
+<section class="menu" id="menu">
+<h2>Menu Premium</h2>
+<div class="menu-grid">
+<div class="card"><img src="img/espreso.jpeg" alt="Espresso"><div class="card-content"><h3>Espresso</h3><p>Rasa kuat dengan aroma khas, sempurna untuk malam panjang.</p><div class="price">Rp 20.000</div></div></div>
+<div class="card"><img src="img/capucino.jpg" alt="Cappuccino"><div class="card-content"><h3>Cappuccino</h3><p>Kopi susu lembut dengan buih tebal dan aroma manis.</p><div class="price">Rp 27.000</div></div></div>
+<div class="card"><img src="img/mocha.jpeg" alt="Mocha"><div class="card-content"><h3>Mocha</h3><p>Perpaduan kopi, susu, dan coklat untuk cita rasa mewah.</p><div class="price">Rp 30.000</div></div></div>
+<div class="card"><img src="img/pastry.jpg" alt="Pastry"><div class="card-content"><h3>Pastry</h3><p>Roti hangat teman setia secangkir kopi malam.</p><div class="price">Rp 18.000</div></div></div>
+</div>
+</section>
+
+
+<section class="contact" id="contact">
+<img src="https://images.unsplash.com/photo-1600086828236-9439b1f4e3a4?w=900" alt="Barista Night">
+<form onsubmit="event.preventDefault();alert('Pesan terkirim! (Demo)')">
+<h2>Hubungi Kami</h2>
+<input type="text" placeholder="Nama" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Pesan Anda" rows="5" required></textarea>
+<button type="submit">Kirim</button>
+</form>
+</section>
+
+
+<script>
+function scrollToMenu(){document.querySelector('#menu').scrollIntoView({behavior:'smooth'});}
+
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)';}
+});
+},{threshold:0.2});
+
+
+document.querySelectorAll('.card, .menu h2, .hero-text, .hero-img img, .contact img, .contact form').forEach(el=>observer.observe(el));
+
+
+document.querySelectorAll('nav a').forEach(link => {
+link.addEventListener('click', e => {
+e.preventDefault();
+const target = document.querySelector(link.getAttribute('href'));
+target.scrollIntoView({behavior: 'smooth'});
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+/* style.css - Dark Modern Edition for Rumah Kopi */
+
+/* 1. Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Font pilihan: Montserrat atau Poppins lebih modern */
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, opacity 0.3s;
+}
+
+:root {
+    /* Palet Warna Gelap */
+    --color-primary-dark: #1E1E1E; /* Latar Belakang Utama */
+    --color-secondary-dark: #2C2C2C; /* Latar Belakang Kartu/Konten Sekunder */
+    --color-text-light: #E0E0E0; /* Teks Utama */
+    --color-accent-gold: #D4AF37; /* Aksen Emas/Kuning untuk tombol/link */
+    --color-accent-hover: #F0C45C; /* Hover Aksen */
+    --color-border: #444444; /* Garis tipis/border */
+    --color-shadow: rgba(0, 0, 0, 0.5);
+    --padding-section: 80px 5%;
+}
+
+body {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+a {
+    color: var(--color-accent-gold);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+}
+
+/* 2. Header & Navigasi */
+header {
+    background-color: var(--color-primary-dark);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.8em;
+    margin: 0;
+    color: var(--color-accent-gold);
+    letter-spacing: 1px;
+}
+
+nav a {
+    margin-left: 25px;
+    font-size: 1em;
+    font-weight: 500;
+    text-transform: uppercase;
+    position: relative;
+}
+
+/* Efek Garis Bawah di Navigasi */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--color-accent-gold);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--color-accent-hover);
+}
+
+/* 3. Tombol (Button) */
+.btn {
+    background-color: var(--color-accent-gold);
+    color: var(--color-primary-dark);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px var(--color-shadow);
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--color-shadow);
+}
+
+/* 4. Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    padding: var(--padding-section);
+    padding-top: 100px;
+    min-height: 80vh;
+    gap: 40px;
+}
+
+.hero-text, .hero-img {
+    flex: 1;
+    opacity: 0; /* Untuk animasi saat muncul */
+    transform: translateY(20px); /* Untuk animasi saat muncul */
+}
+
+.hero-text h2 {
+    font-size: 3.5em;
+    color: var(--color-accent-gold);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-text p {
+    font-size: 1.2em;
+    margin-bottom: 35px;
+    color: var(--color-text-light);
+}
+
+.hero-img img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px var(--color-shadow);
+    display: block; /* Menghilangkan ruang bawah gambar */
+}
+
+/* 5. Menu Section */
+.menu {
+    padding: var(--padding-section);
+    background-color: var(--color-secondary-dark);
+    text-align: center;
+}
+
+.menu h2 {
+    font-size: 2.5em;
+    margin-bottom: 60px;
+    color: var(--color-accent-gold);
+    opacity: 0; /* Untuk animasi saat muncul */
+    transform: translateY(20px); /* Untuk animasi saat muncul */
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--color-primary-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 15px var(--color-shadow);
+    opacity: 0; /* Untuk animasi saat muncul */
+    transform: translateY(20px); /* Untuk animasi saat muncul */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 1.4em;
+    color: var(--color-accent-gold);
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    font-size: 0.95em;
+    color: var(--color-text-light);
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--color-accent-hover);
+}
+
+/* 6. Contact Section */
+.contact {
+    padding: var(--padding-section);
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    background-color: var(--color-primary-dark);
+}
+
+.contact img {
+    flex: 1;
+    max-width: 50%;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px var(--color-shadow);
+    opacity: 0; /* Untuk animasi saat muncul */
+    transform: translateY(20px); /* Untuk animasi saat muncul */
+}
+
+.contact form {
+    flex: 1;
+    max-width: 50%;
+    background-color: var(--color-secondary-dark);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--color-shadow);
+    opacity: 0; /* Untuk animasi saat muncul */
+    transform: translateY(20px); /* Untuk animasi saat muncul */
+}
+
+.contact form h2 {
+    font-size: 2em;
+    text-align: center;
+    color: var(--color-accent-gold);
+    margin-bottom: 30px;
+}
+
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background-color: #333333; /* Input yang lebih gelap */
+    color: var(--color-text-light);
+    font-size: 1em;
+}
+
+.contact textarea {
+    resize: vertical;
+}
+
+.contact input::placeholder, .contact textarea::placeholder {
+    color: #999999;
+}
+
+.contact button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 1.1em;
+    background-color: var(--color-accent-gold);
+    color: var(--color-primary-dark);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.contact button[type="submit"]:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* 7. Footer */
+footer {
+    text-align: center;
+    padding: 30px 5%;
+    background-color: var(--color-secondary-dark);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9em;
+    color: #AAAAAA;
+}
+
+/* 8. Media Queries (Responsif) */
+@media (max-width: 900px) {
+    .hero, .contact {
+        flex-direction: column;
+        padding: 50px 5%;
+    }
+
+    .hero-text h2 {
+        font-size: 2.8em;
+        text-align: center;
+    }
+
+    .hero-text, .hero-img, .contact img, .contact form {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .contact form {
+        padding: 30px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 5%;
+    }
+
+    header h1 {
+        margin-bottom: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero-text h2 {
+        font-size: 2em;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+
+    .menu h2 {
+        font-size: 2em;
+    }
+
+    .card-content h3 {
+        font-size: 1.2em;
+    }
+
+    .price {
+        font-size: 1.1em;
+    }
+}
